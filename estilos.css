@@ -278,66 +278,47 @@ footer {
    Adaptación a dispositivos móviles
    ========================================================================== */
 @media (max-width: 640px) {
-  header {
-    flex-direction: column;
-    align-items: flex-start;
-    text-align: left;
-  }
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+        text-align: left;
+    }
 
-  nav ul {
-    gap: 1rem;
-  }
+    nav ul {
+        gap: 10px;
+        flex-wrap: wrap;
+    }
 
-  main {
-    margin: 1.25rem auto;
-    gap: 2rem;
-  }
+    main {
+        margin: 20px 12px;
+        gap: 20px;
+    }
 
-  .hero,
-  .formulario-seccion {
-    padding: 1.5rem;
-  }
+    .hero,
+    .formulario {
+        padding: 20px;
+    }
 
-  .hero h2 {
-    font-size: 1.5rem;
-  }
+    .hero h2 {
+        font-size: 1.6rem;
+    }
 
-  table, thead, tbody, th, td, tr {
-    display: block;
-  }
+    .table-container {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
 
-  thead {
-    display: none;
-  }
+    table {
+        min-width: 650px;
+    }
 
-  table tr {
-    margin-bottom: 1rem;
-    border-bottom: 2px solid var(--border);
-  }
+    .formulario fieldset {
+        grid-template-columns: 1fr;
+    }
 
-  td {
-    display: flex;
-    justify-content: space-between;
-    text-align: right;
-  }
-
-  td::before {
-    content: attr(data-label);
-    font-weight: 600;
-    color: var(--muted);
-    text-align: left;
-  }
-
-  .formulario fieldset {
-    grid-template-columns: 1fr;
-  }
-
-  .botones {
-    flex-direction: column;
-  }
-
-  .botones .btn {
-    width: 100%;
-    text-align: center;
-  }
+    .btn,
+    .btn-secundario {
+        width: 100%;
+    }
 }
