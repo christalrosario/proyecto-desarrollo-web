@@ -2,8 +2,7 @@
 
 
 ## Tarea asignada
-Creación de la página del formulario,¨registro.html¨. Tiene los campos para tipo
-de movimiento, monto, descripción, categoría y fecha. 
+Creación de la página del formulario,¨registro.html¨. 
 
 ## Campos del formulario
 | Campo | Tipo de control HTML5 | Obligatorio |
