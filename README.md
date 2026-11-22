@@ -40,6 +40,19 @@ Esta fase contempla el desarrollo de dos páginas enlazadas:
 - registro.html: formulario visual para registrar ingresos y gastos.
 - css/estilos.css: hoja de estilos externa compartida.
 
+  Durante esta fase no se implementará el almacenamiento de datos ni el funcionamiento del formulario.
+
+  ## Equipo de trabajo
+| Integrante | Nombre | Responsabilidad |
+|---|---|---|
+| 1 | Jefany | Estructura HTML y navegación |
+| 2 | Destel | Página principal |
+| 3 | Loraine | Formulario |
+| 4 | Carlos | Diseño CSS |
+| 5 | Christal | GitHub, README.md y documentación |
+| 6 | Renardis | Pruebas, evidencias y validación |
+| 7 | Yankaury | ClickUp, registro y seguimiento |
+
 ## Organización del proyecto
 - GitHub: control de versiones y trabajo colaborativo.
 - ClickUp: planificación, asignación y seguimiento de tareas.
