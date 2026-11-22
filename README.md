@@ -17,6 +17,14 @@ Desarrollar una aplicación web que permita gestionar ingresos y gastos personal
 - Visualizar el balance disponible.
 - Facilitar el seguimiento de las finanzas personales.
 
+## Tecnologías
+### Primera fase
+- HTML5: estructura y contenido de las páginas.
+- CSS3: diseño y presentación visual.
+
+### Tecnologías propuestas para fases posteriores
+- JavaScript: interactividad y cálculos.
+- LocalStorage: almacenamiento local inicial, sujeto a los requisitos de las próximas entregas.
 
 ## Producto Mínimo Viable (MVP)
 Las funcionalidades previstas para la versión funcional inicial son:
