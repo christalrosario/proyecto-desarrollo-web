@@ -1,14 +1,9 @@
 # Formulario (registro.html)
 
-## Responsable
-- **Nombre:** Loraine Ureña
-- **Usuario de GitHub:** Urenaloraine3
 
 ## Tarea asignada
-Desarrollar la página `registro.html`, que contendrá el formulario para
-registrar ingresos y gastos del sistema **FinControl** (Sistema de Control
-de Gastos Personales). En esta fase solo se maqueta: el formulario aún no
-tiene funcionalidad.
+Creación de la página del formulario,¨registro.html¨. Tiene los campos para tipo
+de movimiento, monto, descripción, categoría y fecha. 
 
 ## Campos del formulario
 | Campo | Tipo de control HTML5 | Obligatorio |
@@ -29,9 +24,3 @@ tiene funcionalidad.
   ejemplo de `index.html`: Salario, Alimentación, Servicios, Transporte.
 - La hoja de estilos externa `estilos.css` se enlazará
   con `<link rel="stylesheet" href="estilos.css">`.
-
-
-## Estado
-- [ ] Pendiente
-- [ ] En progreso
-- [ ] Terminado
