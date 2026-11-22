@@ -1,9 +1,9 @@
 # proyecto-desarrollo-web
 Proyecto grupal de Desarrollo de Aplicaciones Web - UAPA
-# Sistema de Control de Gastos Personales
+# Sistema de Control de Gastos Personales (FinControl)
 
 ## Descripción del proyecto
-Proyecto académico desarrollado para la asignatura Desarrollo de Aplicaciones Web (ISW-306) de la Universidad Abierta para Adultos (UAPA).
+Aplicación web llamada FinControl con fines de proyecto académico desarrollado para la asignatura Desarrollo de Aplicaciones Web (ISW-306) de la Universidad Abierta para Adultos (UAPA).
 
 Consiste en el desarrollo de una aplicación web orientada al registro, organización y consulta de ingresos y gastos personales. Su finalidad es facilitar el seguimiento de las finanzas y ayudar a los usuarios a conocer su balance disponible.
 
