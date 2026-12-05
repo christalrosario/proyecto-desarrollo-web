@@ -75,6 +75,22 @@ En esta entrega de FinControl se incorporará interactividad del lado del client
 - Validar campos obligatorios y el formato del correo, mostrando mensajes en la página.
 - Incorporar un componente dinámico funcional (el equipo propone una calculadora de balance).
 
+### Tecnologías utilizadas en la segunda parte
+
+- **HTML5:** Estructura de las páginas web e integración de los elementos interactivos.
+- **CSS3:** Diseño visual de formularios, mensajes de error, botones y componentes dinámicos.
+- **JavaScript:** Validación de campos, manejo de eventos y ejecución de funciones para realizar cálculos.
+
+### Funcionalidades de la segunda parte
+
+1. Validación de los campos obligatorios del formulario.
+2. Verificación del formato del correo electrónico.
+3. Visualización de mensajes de error directamente en la página.
+4. Implementación de al menos tres funciones JavaScript que reciban parámetros.
+5. Desarrollo de un componente dinámico para realizar cálculos financieros.
+6. Integración de JavaScript mediante un archivo externo.
+
+
 ### Equipo y tareas asignadas
 
 | Integrante | Responsabilidad |
