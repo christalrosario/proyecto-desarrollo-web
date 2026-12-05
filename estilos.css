@@ -265,6 +265,82 @@ aside {
   flex-wrap: wrap;
 }
 
+/* ---------- Mensajes de error y confirmación (Fase 2) ---------- */
+.mensaje-error {
+  display: block;
+  color: var(--danger);
+  font-size: 0.85rem;
+  min-height: 1.1rem;
+}
+
+.mensaje-error:empty {
+  display: none;
+}
+
+.campo.campo-invalido input,
+.campo.campo-invalido select {
+  border-color: var(--danger);
+  background-color: #fef2f2;
+}
+
+#mensaje-confirmacion {
+  display: none;
+  margin-top: 1.5rem;
+  padding: 1rem 1.25rem;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+#mensaje-confirmacion:not(:empty) {
+  display: block;
+}
+
+#mensaje-confirmacion.exito {
+  background-color: #f0fdf4;
+  color: var(--success);
+  border-left: 4px solid var(--success);
+}
+
+#mensaje-confirmacion.error {
+  background-color: #fef2f2;
+  color: var(--danger);
+  border-left: 4px solid var(--danger);
+}
+
+/* ---------- Calculadora de balance (Fase 2 - componente dinámico) ---------- */
+.calculadora {
+  background: var(--card);
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.calculadora > p {
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+}
+
+.calculadora-campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.calculadora-resultado {
+  margin-top: 1.5rem;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.calculadora-resultado:empty {
+  display: none;
+}
+
+.calculadora-resultado.positivo { color: var(--success); }
+.calculadora-resultado.negativo { color: var(--danger); }
+
 /* ---------- Pie de página ---------- */
 footer {
   text-align: center;
@@ -295,8 +371,18 @@ footer {
     }
 
     .hero,
-    .formulario {
+    .formulario,
+    .formulario-seccion,
+    .calculadora {
         padding: 20px;
+    }
+
+    .calculadora-campos {
+        grid-template-columns: 1fr;
+    }
+
+    .calculadora-resultado {
+        font-size: 1.5rem;
     }
 
     .hero h2 {
