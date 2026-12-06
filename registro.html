@@ -1,17 +1,26 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Registrar movimiento | FinControl</title>
+
+  <!-- Hoja de estilos -->
   <link rel="stylesheet" href="estilos.css">
+
+  <!-- JavaScript del proyecto -->
   <script src="js/script.js" defer></script>
+  <script src="js/validacion.js" defer></script>
 </head>
+
 <body>
 
   <!-- Encabezado principal y navegación -->
   <header>
     <h1>FinControl</h1>
+
     <nav aria-label="Navegación principal">
       <ul>
         <li><a href="index.html">Inicio</a></li>
@@ -23,10 +32,15 @@
   <!-- Contenido principal -->
   <main>
     <section id="registro" class="formulario-seccion">
+
       <h2>Registrar ingreso o gasto</h2>
       <p>Completa los datos del movimiento que deseas agregar.</p>
 
-      <form action="#" method="post" id="form-registro" class="formulario" novalidate>
+      <!-- Formulario de registro -->
+      <form action="#" method="post"
+            id="form-registro"
+            class="formulario"
+            novalidate>
 
         <fieldset>
           <legend>Datos del movimiento</legend>
@@ -34,68 +48,121 @@
           <!-- Tipo de movimiento -->
           <div class="campo">
             <span class="etiqueta">Tipo de movimiento</span>
+
             <div class="opciones">
               <label for="tipo-ingreso">
-                <input type="radio" id="tipo-ingreso" name="tipo" value="ingreso" required>
+                <input type="radio"
+                       id="tipo-ingreso"
+                       name="tipo"
+                       value="ingreso">
                 Ingreso
               </label>
+
               <label for="tipo-gasto">
-                <input type="radio" id="tipo-gasto" name="tipo" value="gasto">
+                <input type="radio"
+                       id="tipo-gasto"
+                       name="tipo"
+                       value="gasto">
                 Gasto
               </label>
             </div>
-             <small id="error-tipo" class="mensaje-error" aria-live="polite"></small>
+
+            <small id="error-tipo"
+                   class="mensaje-error"
+                   aria-live="polite"></small>
           </div>
 
           <!-- Monto -->
           <div class="campo">
             <label for="monto">Monto ($)</label>
-            <input type="number" id="monto" name="monto" min="0.01" step="0.01"
-                   placeholder="Ej. 6200.00" required>
-            <small id="error-monto" class="mensaje-error" aria-live="polite"></small>
+
+            <input type="number"
+                   id="monto"
+                   name="monto"
+                   min="0.01"
+                   step="0.01"
+                   placeholder="Ej. 6200.00">
+
+            <small id="error-monto"
+                   class="mensaje-error"
+                   aria-live="polite"></small>
           </div>
 
           <!-- Descripción -->
           <div class="campo">
             <label for="descripcion">Descripción</label>
-            <input type="text" id="descripcion" name="descripcion" maxlength="100"
-                   placeholder="Ej. Compra en supermercado" required>
-            <small id="error-descripcion" class="mensaje-error" aria-live="polite"></small>
+
+            <input type="text"
+                   id="descripcion"
+                   name="descripcion"
+                   maxlength="100"
+                   placeholder="Ej. Compra en supermercado">
+
+            <small id="error-descripcion"
+                   class="mensaje-error"
+                   aria-live="polite"></small>
           </div>
 
-          <!--Correo Electronico-->
+          <!-- Correo electrónico -->
           <div class="campo">
-            <label for="correo">Correo Electrónico</label>
-            <input type="email" id="correo" name="correo" placeholder="Ej. usuario@ejemplo.com" required>
-            <small id="error-correo" class="mensaje-error" aria-live="polite"></small>
+            <label for="correo">Correo electrónico</label>
+
+            <input type="email"
+                   id="correo"
+                   name="correo"
+                   placeholder="Ej. usuario@ejemplo.com">
+
+            <small id="error-correo"
+                   class="mensaje-error"
+                   aria-live="polite"></small>
           </div>
 
           <!-- Categoría -->
           <div class="campo">
             <label for="categoria">Categoría</label>
-            <select id="categoria" name="categoria" required>
+
+            <select id="categoria" name="categoria">
               <option value="">Selecciona una categoría</option>
               <option value="salario">Salario</option>
               <option value="alimentacion">Alimentación</option>
               <option value="servicios">Servicios</option>
               <option value="transporte">Transporte</option>
             </select>
-            <small id="error-categoria" class="mensaje-error" aria-live="polite"></small>
+
+            <small id="error-categoria"
+                   class="mensaje-error"
+                   aria-live="polite"></small>
           </div>
 
           <!-- Fecha -->
           <div class="campo">
             <label for="fecha">Fecha</label>
-            <input type="date" id="fecha" name="fecha" required>
-            <small id="error-fecha" class="mensaje-error" aria-live="polite"></small>
+
+            <input type="date"
+                   id="fecha"
+                   name="fecha">
+
+            <small id="error-fecha"
+                   class="mensaje-error"
+                   aria-live="polite"></small>
           </div>
+
         </fieldset>
 
-        <div id="mensaje-confirmacion" role="status" aria-live="polite"></div>
+        <!-- Mensaje de confirmación -->
+        <div id="mensaje-confirmacion"
+             role="status"
+             aria-live="polite"></div>
 
+        <!-- Botones -->
         <div class="botones">
-          <button type="submit" class="btn">Guardar movimiento</button>
-          <button type="reset" class="btn btn-secundario">Limpiar</button>
+          <button type="submit" class="btn">
+            Guardar movimiento
+          </button>
+
+          <button type="reset" class="btn btn-secundario">
+            Limpiar
+          </button>
         </div>
 
       </form>
@@ -104,7 +171,10 @@
 
   <!-- Pie de página -->
   <footer>
-    <p>&copy; 2026 FinControl - Proyecto de Sistema de Control de Gastos Personales. Todos los derechos reservados.</p>
+    <p>
+      &copy; 2026 FinControl - Proyecto de Sistema de Control
+      de Gastos Personales. Todos los derechos reservados.
+    </p>
   </footer>
 
 </body>
