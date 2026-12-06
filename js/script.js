@@ -144,24 +144,3 @@ document.addEventListener("DOMContentLoaded", function () {
                 valido = false;
             }
         }
-
-        // Mostrar confirmación si todos los datos son correctos
-        if (valido) {
-            confirmacion.textContent =
-                "¡Movimiento validado correctamente! Todos los datos son válidos.";
-        }
-
-    });
-
-    // Limpiar mensajes al presionar el botón Limpiar
-    formulario.addEventListener("reset", function () {
-
-        document.querySelectorAll(".mensaje-error").forEach(function (mensaje) {
-            mensaje.textContent = "";
-        });
-
-        document.getElementById("mensaje-confirmacion").textContent = "";
-
-    });
-
-});
