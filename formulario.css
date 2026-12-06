@@ -1,23 +1,50 @@
+/* ==========================================================================
+   FinControl - Estilos propios del formulario (registro.html)
+   Responsable: Loraine Ureña
+
+   IMPORTANTE:
+   - Este archivo se carga DESPUÉS de estilos.css y NO lo modifica.
+   - Solo se enlaza en registro.html, por eso puede ajustar el fondo de esa
+     página sin afectar a index.html.
+   - Todo lo demás está limitado a .formulario-seccion / .formulario.
+   - Usa las variables de estilos.css (--accent, --danger, --success, etc.).
+   ========================================================================== */
+
+/* ---------- Fondo de la página del formulario ---------- */
+body {
+  background-color: #f3f4f8;
+}
+
 /* ---------- Tarjeta del formulario ---------- */
 .formulario-seccion {
   max-width: 900px;
   width: 100%;
   margin: 0 auto;
   padding: 2.5rem;
+  border-radius: 12px;
 }
 
 .formulario-seccion h2 {
   font-size: 1.6rem;
+  color: var(--primary);
+}
+
+.formulario-seccion > p {
+  font-size: 0.95rem;
 }
 
 /* ---------- Grupo de campos ---------- */
 .formulario fieldset {
   gap: 1.25rem 1.5rem;
   padding: 1.75rem 1.5rem 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
 }
 
 .formulario legend {
   font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--primary);
 }
 
 /* ---------- Etiquetas ---------- */
@@ -33,6 +60,9 @@
 .formulario .campo select {
   padding: 0.65rem 0.8rem;
   font-size: 0.95rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background-color: #f8fafc;
   transition: border-color 0.15s ease, box-shadow 0.15s ease,
               background-color 0.15s ease;
 }
@@ -65,12 +95,20 @@
 
 .formulario .opciones label {
   cursor: pointer;
+  font-size: 0.9rem;
 }
 
-/* ---------- Campo con error ---------- */
-.formulario .campo.campo-invalido input:hover,
-.formulario .campo.campo-invalido select:hover {
+/* ---------- Mensajes debajo de cada campo ---------- */
+.formulario .mensaje-error {
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+
+/* ---------- Campo con error (rojo) ---------- */
+.formulario .campo.campo-invalido input,
+.formulario .campo.campo-invalido select {
   border-color: var(--danger);
+  background-color: #fef2f2;
 }
 
 .formulario .campo.campo-invalido input:focus,
@@ -79,15 +117,49 @@
   box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
 }
 
-.formulario .mensaje-error {
-  font-size: 0.8rem;
-  line-height: 1.3;
+/* ---------- Campo válido (verde) ---------- */
+.formulario .campo.campo-valido input,
+.formulario .campo.campo-valido select {
+  border-color: var(--success);
+  background-color: #f0fdf4;
+}
+
+.formulario .campo.campo-valido input:focus,
+.formulario .campo.campo-valido select:focus {
+  border-color: var(--success);
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15);
+}
+
+.formulario .campo.campo-valido .mensaje-error {
+  color: #15803d;
 }
 
 /* ---------- Mensaje general (error / confirmación) ---------- */
 .formulario #mensaje-confirmacion {
   margin-top: 1.25rem;
   font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 0;
+}
+
+.formulario #mensaje-confirmacion.exito {
+  background-color: #f0fdf4;
+  color: #166534;
+  border-left: 3px solid var(--success);
+}
+
+.formulario #mensaje-confirmacion.error {
+  background-color: #fef2f2;
+  color: #b91c1c;
+  border-left: 3px solid var(--danger);
+}
+
+.formulario #mensaje-confirmacion.exito::before {
+  content: "\2713\00a0\00a0";
+}
+
+.formulario #mensaje-confirmacion.error::before {
+  content: "!\00a0\00a0";
 }
 
 /* ---------- Botones ---------- */
@@ -98,6 +170,7 @@
 .formulario .btn {
   min-width: 170px;
   font-size: 0.9rem;
+  border-radius: 7px;
   transition: background-color 0.15s ease, transform 0.1s ease;
 }
 
