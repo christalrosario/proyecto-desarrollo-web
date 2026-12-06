@@ -1,114 +1,121 @@
-body {
-    background: #f1f3f6;
-    font-family: Arial, sans-serif;
-}
-
-/* Tarjeta principal */
-
+/* ---------- Tarjeta del formulario ---------- */
 .formulario-seccion {
-    max-width: 900px;
-    margin: 50px auto;
-    background: #ffffff;
-    padding: 40px;
-    border-radius: 20px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  max-width: 900px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2.5rem;
 }
-
-/* Título */
 
 .formulario-seccion h2 {
-    text-align: center;
-    color: #1f3d8f;
-    font-size: 2rem;
-    margin-bottom: 15px;
+  font-size: 1.6rem;
 }
 
-.formulario-seccion p {
-    text-align: center;
-    margin-bottom: 30px;
-    color: #666;
+/* ---------- Grupo de campos ---------- */
+.formulario fieldset {
+  gap: 1.25rem 1.5rem;
+  padding: 1.75rem 1.5rem 1.5rem;
 }
 
-/* Campos */
-
-.campo {
-    margin-bottom: 20px;
+.formulario legend {
+  font-size: 0.95rem;
 }
 
-.campo label,
-.etiqueta {
-    display: block;
-    margin-bottom: 8px;
-    font-weight: bold;
+/* ---------- Etiquetas ---------- */
+.formulario .campo label,
+.formulario .campo .etiqueta {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
 }
 
-input,
-select {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #dcdcdc;
-    border-radius: 8px;
-    font-size: 16px;
+/* ---------- Inputs y select ---------- */
+.formulario .campo input,
+.formulario .campo select {
+  padding: 0.65rem 0.8rem;
+  font-size: 0.95rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease,
+              background-color 0.15s ease;
 }
 
-/* Radios */
-
-.opciones {
-    display: flex;
-    gap: 20px;
+.formulario .campo input::placeholder {
+  color: #94a3b8;
 }
 
-.opciones label {
-    display: flex;
-    align-items: center;
-    gap: 8px;
+.formulario .campo input:hover,
+.formulario .campo select:hover {
+  border-color: #cbd5e1;
 }
 
-/* Botones */
-
-.botones {
-    text-align: center;
-    margin-top: 25px;
+.formulario .campo input:focus,
+.formulario .campo select:focus {
+  outline: none;
+  border-color: var(--accent);
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
 }
 
-.btn {
-    background: #2e63e6;
-    color: white;
-    border: none;
-    padding: 12px 25px;
-    border-radius: 10px;
-    cursor: pointer;
-    font-weight: bold;
-    margin: 5px;
+/* ---------- Radios (Ingreso / Gasto) ---------- */
+.formulario .opciones input[type="radio"] {
+  width: 1rem;
+  height: 1rem;
+  padding: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
 }
 
-.btn:hover {
-    background: #214db8;
+.formulario .opciones label {
+  cursor: pointer;
 }
 
-.btn-secundario {
-    background: #6c757d;
+/* ---------- Campo con error ---------- */
+.formulario .campo.campo-invalido input:hover,
+.formulario .campo.campo-invalido select:hover {
+  border-color: var(--danger);
 }
 
-/* Mensajes de error */
-
-.mensaje-error {
-    color: red;
-    display: block;
-    margin-top: 5px;
-    font-size: 14px;
+.formulario .campo.campo-invalido input:focus,
+.formulario .campo.campo-invalido select:focus {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
 }
 
-/* Mensaje de confirmación */
-
-#mensaje-confirmacion {
-    color: green;
-    text-align: center;
-    font-weight: bold;
-    margin-top: 15px;
+.formulario .mensaje-error {
+  font-size: 0.8rem;
+  line-height: 1.3;
 }
 
+/* ---------- Mensaje general (error / confirmación) ---------- */
+.formulario #mensaje-confirmacion {
+  margin-top: 1.25rem;
+  font-size: 0.9rem;
+}
 
-body{
-    background: red !important;
+/* ---------- Botones ---------- */
+.formulario .botones {
+  margin-top: 1.25rem;
+}
+
+.formulario .btn {
+  min-width: 170px;
+  font-size: 0.9rem;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.formulario .btn:active {
+  transform: scale(0.98);
+}
+
+/* ---------- Móviles ---------- */
+@media (max-width: 640px) {
+  .formulario-seccion {
+    padding: 1.25rem;
+  }
+
+  .formulario fieldset {
+    padding: 1.5rem 1rem 1rem;
+  }
+
+  .formulario .btn {
+    min-width: 0;
+  }
 }
