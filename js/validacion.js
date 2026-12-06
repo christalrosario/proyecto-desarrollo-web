@@ -1,11 +1,122 @@
+// ==========================================
+// VALIDACIÓN DEL FORMULARIO (registro.html)
+// ==========================================
 
+const FORMATO_CORREO = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-// VALIDACIÓN DEL FORMULARIO
+// Muestra un error debajo del campo y lo marca en rojo
+function mostrarError(idCampo, mensaje) {
+    const aviso = document.getElementById("error-" + idCampo);
+    aviso.textContent = mensaje;
+
+    const contenedor = aviso.closest(".campo");
+    if (contenedor) {
+        contenedor.classList.remove("campo-valido");
+        contenedor.classList.add("campo-invalido");
+    }
+}
+
+// Marca el campo en verde y muestra un mensaje de campo válido
+function mostrarValido(idCampo, mensaje) {
+    const aviso = document.getElementById("error-" + idCampo);
+    aviso.textContent = mensaje;
+
+    const contenedor = aviso.closest(".campo");
+    if (contenedor) {
+        contenedor.classList.remove("campo-invalido");
+        contenedor.classList.add("campo-valido");
+    }
+}
+
+// Quita todos los mensajes y los colores de los campos
+function limpiarMensajes() {
+    document.querySelectorAll(".mensaje-error").forEach(function (aviso) {
+        aviso.textContent = "";
+    });
+
+    document.querySelectorAll(".campo-invalido, .campo-valido").forEach(function (campo) {
+        campo.classList.remove("campo-invalido", "campo-valido");
+    });
+
+    const caja = document.getElementById("mensaje-confirmacion");
+    caja.textContent = "";
+    caja.className = "";
+}
+
+// Muestra el mensaje general (tipo: "exito" o "error")
+function mostrarMensajeGeneral(texto, tipo) {
+    const caja = document.getElementById("mensaje-confirmacion");
+    caja.textContent = texto;
+    caja.className = tipo;
+}
+
+// Valida cada campo y devuelve true si todos son correctos
+function validarFormulario(datos) {
+    let valido = true;
+
+    // Tipo de movimiento
+    if (!datos.tipo) {
+        mostrarError("tipo", "Seleccione Ingreso o Gasto.");
+        valido = false;
+    }
+
+    // Monto
+    if (datos.monto === "") {
+        mostrarError("monto", "El monto es obligatorio.");
+        valido = false;
+    } else if (!Number.isFinite(Number(datos.monto)) || Number(datos.monto) <= 0) {
+        mostrarError("monto", "El monto debe ser un número mayor que cero.");
+        valido = false;
+    } else {
+        mostrarValido("monto", "Monto válido.");
+    }
+
+    // Descripción
+    if (datos.descripcion === "") {
+        mostrarError("descripcion", "La descripción es obligatoria.");
+        valido = false;
+    } else {
+        mostrarValido("descripcion", "Descripción válida.");
+    }
+
+    // Correo electrónico
+    if (datos.correo === "") {
+        mostrarError("correo", "El correo electrónico es obligatorio.");
+        valido = false;
+    } else if (!FORMATO_CORREO.test(datos.correo)) {
+        mostrarError("correo", "Formato de correo inválido.");
+        valido = false;
+    } else {
+        mostrarValido("correo", "Correo válido.");
+    }
+
+    // Categoría
+    if (datos.categoria === "") {
+        mostrarError("categoria", "Seleccione una categoría.");
+        valido = false;
+    } else {
+        mostrarValido("categoria", "Categoría seleccionada.");
+    }
+
+    // Fecha
+    if (datos.fecha === "") {
+        mostrarError("fecha", "La fecha es obligatoria.");
+        valido = false;
+    } else if (Number.isNaN(new Date(datos.fecha + "T00:00:00").getTime())) {
+        mostrarError("fecha", "Introduzca una fecha válida.");
+        valido = false;
+    } else {
+        mostrarValido("fecha", "Fecha válida.");
+    }
+
+    return valido;
+}
 
 document.addEventListener("DOMContentLoaded", function () {
 
     const formulario = document.getElementById("form-registro");
 
+    // Si la página no tiene el formulario, no hacemos nada.
     if (!formulario) {
         return;
     }
@@ -13,93 +124,27 @@ document.addEventListener("DOMContentLoaded", function () {
     formulario.addEventListener("submit", function (event) {
 
         event.preventDefault();
+        limpiarMensajes();
 
         const tipo = document.querySelector('input[name="tipo"]:checked');
-        const monto = document.getElementById("monto").value.trim();
-        const descripcion = document.getElementById("descripcion").value.trim();
-        const correo = document.getElementById("correo").value.trim();
-        const categoria = document.getElementById("categoria").value;
-        const fecha = document.getElementById("fecha").value;
 
-        let valido = true;
+        const datos = {
+            tipo: tipo ? tipo.value : "",
+            monto: document.getElementById("monto").value.trim(),
+            descripcion: document.getElementById("descripcion").value.trim(),
+            correo: document.getElementById("correo").value.trim(),
+            categoria: document.getElementById("categoria").value,
+            fecha: document.getElementById("fecha").value
+        };
 
-        // Limpiar mensajes anteriores
-        document.querySelectorAll(".mensaje-error").forEach(function (mensaje) {
-            mensaje.textContent = "";
-        });
-
-        const confirmacion = document.getElementById("mensaje-confirmacion");
-        confirmacion.textContent = "";
-
-        // Validar tipo de movimiento
-        if (!tipo) {
-            document.getElementById("error-tipo").textContent =
-                "Seleccione Ingreso o Gasto.";
-            valido = false;
-        }
-
-        // Validar monto
-        if (monto === "" || !Number.isFinite(Number(monto)) || Number(monto) <= 0) {
-            document.getElementById("error-monto").textContent =
-                "El monto debe ser mayor que cero.";
-            valido = false;
-        }
-
-        // Validar descripción
-        if (descripcion === "") {
-            document.getElementById("error-descripcion").textContent =
-                "La descripción es obligatoria.";
-            valido = false;
-        }
-
-        // Validar correo electrónico
-        const formatoCorreo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-        if (!formatoCorreo.test(correo)) {
-            document.getElementById("error-correo").textContent =
-                "Introduzca un correo electrónico válido.";
-            valido = false;
-        }
-
-        // Validar categoría
-        if (categoria === "") {
-            document.getElementById("error-categoria").textContent =
-                "Seleccione una categoría.";
-            valido = false;
-        }
-
-        // Validar fecha
-        if (fecha === "") {
-            document.getElementById("error-fecha").textContent =
-                "La fecha es obligatoria.";
-            valido = false;
+        if (validarFormulario(datos)) {
+            mostrarMensajeGeneral("Todos los datos son válidos.", "exito");
         } else {
-            const fechaSeleccionada = new Date(fecha + "T00:00:00");
-
-            if (Number.isNaN(fechaSeleccionada.getTime())) {
-                document.getElementById("error-fecha").textContent =
-                    "Introduzca una fecha válida.";
-                valido = false;
-            }
+            mostrarMensajeGeneral("Revisa los campos marcados en rojo.", "error");
         }
-
-        // Mostrar confirmación
-        if (valido) {
-            confirmacion.textContent =
-                "¡Movimiento validado correctamente! Todos los datos son válidos.";
-        }
-
     });
 
-    // Limpiar mensajes al reiniciar el formulario
-    formulario.addEventListener("reset", function () {
-
-        document.querySelectorAll(".mensaje-error").forEach(function (mensaje) {
-            mensaje.textContent = "";
-        });
-
-        document.getElementById("mensaje-confirmacion").textContent = "";
-
-    });
+    // Al limpiar el formulario se borran también los mensajes
+    formulario.addEventListener("reset", limpiarMensajes);
 
 });
