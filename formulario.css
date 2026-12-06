@@ -1,14 +1,3 @@
-/* ==========================================================================
-   FinControl - Estilos propios del formulario (registro.html)
-   Responsable: Loraine Ureña
-
-   IMPORTANTE:
-   - Este archivo se carga DESPUÉS de estilos.css y NO lo modifica.
-   - Solo se enlaza en registro.html, por eso puede ajustar el fondo de esa
-     página sin afectar a index.html.
-   - Todo lo demás está limitado a .formulario-seccion / .formulario.
-   - Usa las variables de estilos.css (--accent, --danger, --success, etc.).
-   ========================================================================== */
 
 /* ---------- Fondo de la página del formulario ---------- */
 body {
