@@ -58,11 +58,7 @@ Esta fase contempla el desarrollo de dos páginas enlazadas:
 - ClickUp: planificación, asignación y seguimiento de tareas.
 
 ## Estado del proyecto
-Fase 1: Maquetación HTML5 y CSS3 en desarrollo.
-
-Universidad Abierta para Adultos (UAPA)
-
-Asignatura: Desarrollo de Aplicaciones Web (ISW-306)
+Maquetación HTML5 y CSS3 completada.
 
 ## Fase 2 — Interactividad con JavaScript
 
@@ -115,7 +111,6 @@ Durante esta fase se desarrollaron funciones como:
 | José Batista | Funciones JavaScript y cálculos |
 
 ### Estado
-
 Se desarrollaron los componentes correspondientes a esta etapa, incorporando funciones JavaScript, validaciones de formulario y una calculadora financiera dinámica.
 
 
