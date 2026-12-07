@@ -138,9 +138,17 @@ document.addEventListener("DOMContentLoaded", function () {
         } else {
             const fechaSeleccionada = new Date(fecha + "T00:00:00");
 
-            if (Number.isNaN(fechaSeleccionada.getTime())) {
+                       if (Number.isNaN(fechaSeleccionada.getTime())) {
                 document.getElementById("error-fecha").textContent =
                     "Introduzca una fecha válida.";
                 valido = false;
             }
         }
+        
+        // Mostrar resultado de la validación
+        if (valido) {
+            confirmacion.textContent = "¡Movimiento registrado correctamente!";
+            formulario.reset();
+        }
+    });
+});
