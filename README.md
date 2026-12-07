@@ -90,6 +90,16 @@ En esta entrega de FinControl se incorporará interactividad del lado del client
 5. Desarrollo de un componente dinámico para realizar cálculos financieros.
 6. Integración de JavaScript mediante un archivo externo.
 
+### Funciones JavaScript implementadas
+
+Durante esta fase se desarrollaron funciones como:
+
+- `calcularIngresos(listaIngresos)`: Calcula la suma de los ingresos.
+- `calcularGastos(listaGastos)`: Calcula la suma de los gastos.
+- `calcularBalance(ingresos, gastos)`: Obtiene el balance disponible restando los gastos de los ingresos.
+- `obtenerResumenFinanciero(ingresos, gastos)`: Genera un resumen de los valores financieros.
+- `validarFormulario(datos)`: Comprueba los datos introducidos en el formulario.
+- `mostrarError(idCampo, mensaje)`: Muestra mensajes de error en los campos correspondientes.
 
 ### Equipo y tareas asignadas
 
@@ -106,13 +116,7 @@ En esta entrega de FinControl se incorporará interactividad del lado del client
 
 ### Estado
 
-En desarrollo.
+Se desarrollaron los componentes correspondientes a esta etapa, incorporando funciones JavaScript, validaciones de formulario y una calculadora financiera dinámica.
 
-### Evidencias
 
-Pendientes de incluir después de las pruebas:
-
-- Captura del formulario mostrando las validaciones.
-- Captura del componente dinámico funcionando.
-- Enlace o captura del tablero de ClickUp.
 
