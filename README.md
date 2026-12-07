@@ -52,6 +52,7 @@ Esta fase contempla el desarrollo de dos páginas enlazadas:
 | 5 | Christal | GitHub, README.md y documentación |
 | 6 | Renardis | Pruebas, evidencias y validación |
 | 7 | Yankaury | ClickUp, registro y seguimiento |
+(José Batista no participó de esta fase)
 
 ## Organización del proyecto
 - GitHub: control de versiones y trabajo colaborativo.
