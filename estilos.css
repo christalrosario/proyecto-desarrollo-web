@@ -184,6 +184,40 @@ aside {
   margin-top: 1.5rem;
 }
 
+/* ---------- Filtros y consulta de movimientos ---------- */
+.filtros-movimientos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  align-items: end;
+  background: var(--card);
+  padding: 1.25rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  margin-top: 1.5rem;
+}
+
+.filtros-acciones {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.contador-movimientos {
+  margin-top: 0.9rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.tabla-vacia {
+  text-align: center;
+  color: var(--muted);
+  padding: 1.5rem;
+  font-style: italic;
+}
+
 /* ---------- Formulario de registro (registro.html) ---------- */
 .formulario-seccion {
   background: var(--card);

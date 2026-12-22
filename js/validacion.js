@@ -138,7 +138,21 @@ document.addEventListener("DOMContentLoaded", function () {
         };
 
         if (validarFormulario(datos)) {
-            mostrarMensajeGeneral("Todos los datos son válidos.", "exito");
+            if (typeof crearMovimiento === "function") {
+                try {
+                    const creado = crearMovimiento(datos);
+                    formulario.reset();
+                    limpiarMensajes();
+                    mostrarMensajeGeneral(
+                        `¡Movimiento #${creado.id} guardado correctamente! Puedes consultarlo en el Resumen Financiero.`,
+                        "exito"
+                    );
+                } catch (error) {
+                    mostrarMensajeGeneral(error.message || "No se pudo guardar el movimiento.", "error");
+                }
+            } else {
+                mostrarMensajeGeneral("Todos los datos son válidos.", "exito");
+            }
         } else {
             mostrarMensajeGeneral("Revisa los campos marcados en rojo.", "error");
         }

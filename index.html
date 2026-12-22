@@ -6,6 +6,7 @@
   <title>FinControl - Sistema de Control de Gastos Personales</title>
   <link rel="stylesheet" href="estilos.css">
   <script src="js/script.js" defer></script>
+  <script src="js/movimientos.js" defer></script>
 </head>
 <body>
 
@@ -32,7 +33,7 @@
       <p>
         FinControl es una plataforma web diseñada para registrar tus ingresos, categorizar tus gastos diarios y visualizar tu balance mensual de forma sencilla, clara y sin complicaciones.
       </p>
-      <a href="#resumen" class="btn">Ver ejemplo de resumen</a>
+      <a href="#resumen" class="btn">Ver resumen financiero</a>
     </section>
 
     <!-- 2. Beneficios del sistema -->
@@ -54,30 +55,65 @@
       </div>
     </section>
 
-    <!-- 3. Resumen financiero con datos de ejemplo -->
+    <!-- 3. Resumen financiero dinámico y consulta de movimientos -->
     <section id="resumen">
-      <h2 class="section-title">Resumen Financiero (Vista Previa - Noviembre)</h2>
+      <h2 class="section-title">Resumen Financiero y Movimientos</h2>
       
       <!-- Tarjetas de indicadores -->
       <div class="grid-3">
         <article class="card">
           <h3>Ingresos Totales</h3>
-          <p class="kpi-value income">+$45,000.00</p>
+          <p class="kpi-value income" id="total-ingresos">+$45,000.00</p>
           <small>Salario y entradas extra</small>
         </article>
         <article class="card">
           <h3>Gastos Totales</h3>
-          <p class="kpi-value expense">-$28,450.00</p>
-          <small>63.2% de los ingresos</small>
+          <p class="kpi-value expense" id="total-gastos">-$14,450.00</p>
+          <small id="detalle-gastos">32.1% de los ingresos</small>
         </article>
         <article class="card">
           <h3>Balance Disponible</h3>
-          <p class="kpi-value balance">$16,550.00</p>
-          <small>Ahorro neto del mes</small>
+          <p class="kpi-value balance" id="total-balance">$30,550.00</p>
+          <small>Balance neto calculado</small>
         </article>
       </div>
 
-      <!-- Tabla de últimos movimientos de ejemplo -->
+      <!-- Barra de consulta y filtrado de movimientos -->
+      <div class="filtros-movimientos" aria-label="Filtros de consulta de movimientos">
+        <div class="campo">
+          <label for="filtro-tipo">Tipo</label>
+          <select id="filtro-tipo">
+            <option value="todos">Todos los tipos</option>
+            <option value="ingreso">Solo ingresos</option>
+            <option value="gasto">Solo gastos</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="filtro-categoria">Categoría</label>
+          <select id="filtro-categoria">
+            <option value="todas">Todas las categorías</option>
+            <option value="salario">Salario</option>
+            <option value="alimentacion">Alimentación</option>
+            <option value="servicios">Servicios</option>
+            <option value="transporte">Transporte</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="filtro-busqueda">Buscar descripción</label>
+          <input type="search" id="filtro-busqueda" placeholder="Ej. nómina, supermercado...">
+        </div>
+
+        <div class="filtros-acciones">
+          <button type="button" id="btn-limpiar-filtros" class="btn btn-secundario">Limpiar filtros</button>
+          <a href="registro.html" class="btn">+ Agregar movimiento</a>
+        </div>
+      </div>
+
+      <p id="contador-movimientos" class="contador-movimientos" aria-live="polite"></p>
+
+      <!-- Tabla de movimientos financieros -->
       <div class="table-container">
       <table>
         <thead>
@@ -89,7 +125,7 @@
             <th>Monto</th>
           </tr>
         </thead>
-        <tbody>
+        <tbody id="tabla-movimientos-body">
           <tr>
             <td data-label="Fecha">01/11/2026</td>
             <td data-label="Descripción">Pago de nómina quincenal</td>
@@ -97,40 +133,12 @@
             <td data-label="Tipo">Ingreso</td>
             <td data-label="Monto" class="income">+$22,500.00</td>
           </tr>
-          <tr>
-            <td data-label="Fecha">04/11/2026</td>
-            <td data-label="Descripción">Compra en supermercado</td>
-            <td data-label="Categoría">Alimentación</td>
-            <td data-label="Tipo">Gasto</td>
-            <td data-label="Monto" class="expense">-$6,200.00</td>
-          </tr>
-          <tr>
-            <td data-label="Fecha">10/11/2026</td>
-            <td data-label="Descripción">Factura de electricidad e internet</td>
-            <td data-label="Categoría">Servicios</td>
-            <td data-label="Tipo">Gasto</td>
-            <td data-label="Monto" class="expense">-$4,850.00</td>
-          </tr>
-          <tr>
-            <td data-label="Fecha">15/11/2026</td>
-            <td data-label="Descripción">Pago de nómina quincenal</td>
-            <td data-label="Categoría">Salario</td>
-            <td data-label="Tipo">Ingreso</td>
-            <td data-label="Monto" class="income">+$22,500.00</td>
-          </tr>
-          <tr>
-            <td data-label="Fecha">18/11/2026</td>
-            <td data-label="Descripción">Combustible y transporte</td>
-            <td data-label="Categoría">Transporte</td>
-            <td data-label="Tipo">Gasto</td>
-            <td data-label="Monto" class="expense">-$3,400.00</td>
-          </tr>
         </tbody>
       </table>
     </div>
       <!-- Nota complementaria semántica -->
       <aside>
-        <strong>Nota del sistema:</strong> Los datos mostrados en esta sección son valores de demostración para ilustrar el funcionamiento del panel de control.
+        <strong>Nota del sistema:</strong> Los movimientos se guardan localmente en tu navegador (<code>localStorage</code>) y se actualizan automáticamente al registrar nuevos ingresos o gastos desde <a href="registro.html">Registrar movimiento</a>.
       </aside>
     </section>
 
